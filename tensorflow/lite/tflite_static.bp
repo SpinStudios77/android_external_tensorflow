@@ -69,7 +69,6 @@ filegroup {
         "kernels/cpu_backend_context.cc",
         "kernels/cpu_backend_gemm_eigen.cc",
         "kernels/cumsum.cc",
-        "kernels/detection_postprocess.cc",
         "kernels/densify.cc",
         "kernels/depth_to_space.cc",
         "kernels/depthwise_conv.cc",
@@ -207,6 +206,8 @@ cc_library_static {
     min_sdk_version: "30",
     srcs: [
         ":tflite_src",
+        // Only here: other users of tflite_src build without the flatbuffers flag below.
+        "kernels/detection_postprocess.cc",
     ],
     header_libs: [
         "fp16_headers",
@@ -231,6 +232,7 @@ cc_library_static {
     cflags: [
         "-DNAMESPACE_FOR_HASH_FUNCTIONS=farmhash",
         "-DFLATBUFFERS_LOCALE_INDEPENDENT=0",
+        "-DTFLITE_WITH_DETECTION_POSTPROCESS",
         "-DTF_LITE_DISABLE_X86_NEON",
         "-Werror",
         "-Wno-user-defined-warnings",

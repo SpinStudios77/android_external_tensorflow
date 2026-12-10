@@ -361,8 +361,10 @@ BuiltinOpResolver::BuiltinOpResolver() {
   AddCustom("AudioSpectrogram",
             tflite::ops::custom::Register_AUDIO_SPECTROGRAM());
   */
+#ifdef TFLITE_WITH_DETECTION_POSTPROCESS
   AddCustom("TFLite_Detection_PostProcess",
             tflite::ops::custom::Register_DETECTION_POSTPROCESS());
+#endif
   // By definition, all of the ops added above are not user-defined ops,
   // since they are supported by BuiltinOpResolver.
   may_directly_contain_user_defined_ops_ = false;

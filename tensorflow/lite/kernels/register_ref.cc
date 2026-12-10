@@ -524,8 +524,10 @@ BuiltinRefOpResolver::BuiltinRefOpResolver() {
   AddCustom("AudioSpectrogram",
             tflite::ops::custom::Register_AUDIO_SPECTROGRAM());
   */
+#ifdef TFLITE_WITH_DETECTION_POSTPROCESS
   AddCustom("TFLite_Detection_PostProcess",
             tflite::ops::custom::Register_DETECTION_POSTPROCESS());
+#endif
 }
 
 }  // namespace builtin
