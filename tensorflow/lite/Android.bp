@@ -230,6 +230,60 @@ cc_library_shared {
     ],
 }
 
+// libtensorflowlite_jni with the XNNPACK delegate (much faster float inference on ARM CPUs).
+// System only: libXNNPACK isn't available to the APEXes that ship libtensorflowlite_jni.
+// TensorFlowLite.java loads it first when it is installed.
+cc_library_shared {
+    name: "libtensorflowlite_jni_xnnpack",
+    sdk_version: "current",
+    min_sdk_version: "30",
+    srcs: [
+        "delegates/nnapi/java/src/main/native/*.cc",
+        "delegates/xnnpack/quantization_util.cc",
+        "delegates/xnnpack/xnnpack_delegate.cc",
+        "java/src/main/native/*.cc",
+        // Overrides libtflite_static's copy: built with the delegate enabled.
+        "tflite_with_xnnpack_optional.cc",
+    ],
+    local_include_dirs: [
+        "delegates/nnapi/java/src/main/native/",
+        "java/src/main/native/",
+    ],
+    // Same as libtflite_static (the delegate uses the kernel headers).
+    include_dirs: [
+        "external/FP16",
+        "external/eigen",
+        "external/flatbuffers/include",
+        "external/gemmlowp",
+        "external/tensorflow",
+    ],
+    header_libs: [
+        "flatbuffer_headers",
+        "fp16_headers",
+        "jni_headers",
+        "tensorflow_headers",
+    ],
+    generated_headers: ["libtflite_mutable_schema"],
+    static_libs: [
+        "libruy_static",
+        "libtflite_static",
+        "libXNNPACK",
+    ],
+    shared_libs: [
+        "liblog",
+    ],
+    cflags: [
+        "-DTFLITE_BUILD_WITH_XNNPACK_DELEGATE",
+        "-Wno-unused-function",
+        "-Wno-unused-parameter",
+    ],
+    ldflags: [
+        "-Wl,--undefined-version",
+    ],
+    version_script: "java/tflite_version_script.lds",
+    stl: "libc++_static",
+}
+
 cc_library_static {
     name: "tflite_mutable_op_resolver",
     defaults: ["tflite_defaults"],

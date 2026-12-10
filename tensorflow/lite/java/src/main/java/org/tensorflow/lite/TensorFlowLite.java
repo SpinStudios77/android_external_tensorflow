@@ -39,6 +39,7 @@ public final class TensorFlowLite {
         // We load the first library that we find in each group.
         new String[] {
           // Regular TF Lite.
+          "tensorflowlite_jni_xnnpack", // Full library with the XNNPACK delegate (system only).
           "tensorflowlite_jni", // Full library, including experimental features.
           "tensorflowlite_jni_stable", // Subset excluding experimental features.
         },
